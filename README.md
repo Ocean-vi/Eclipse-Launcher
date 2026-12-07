@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Ocean-vi/Eclipse-Launcher/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Ocean-vi/Eclipse-Launcher?label=download&color=5ac8fa&style=for-the-badge"></a>
-  <a href="https://ocean-vi.github.io/Eclipse-Launcher/"><img alt="Website" src="https://img.shields.io/badge/website-ocean--vi.github.io-0a1a2e?style=for-the-badge"></a>
+  <a href="https://github.com/Ocean-vi/Eclipse-Launcher/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Ocean-vi/Eclipse-Launcher?label=download&color=ffffff&labelColor=000000&style=for-the-badge"></a>
+  <a href="https://ocean-vi.github.io/Eclipse-Launcher/"><img alt="Website" src="https://img.shields.io/badge/website-ocean--vi.github.io-000000?style=for-the-badge"></a>
 </p>
 
 ![The launcher's library](docs/img/library.webp)
@@ -46,7 +46,7 @@ Get **`Eclipse-Launcher-<version>-setup.exe`** from the [latest release](https:/
 - Export any instance as a Modrinth pack, a CurseForge pack, or a server pack that leaves out client-only mods.
 - Change a key bind or video setting in one instance and every other instance gets it too.
 
-**Make it yours.** Pick from five themes and eight animated backgrounds, and adjust the frosted glass.
+**Make it yours.** Pick from six themes and eight animated backgrounds, and adjust the frosted glass.
 
 | | |
 |---|---|
