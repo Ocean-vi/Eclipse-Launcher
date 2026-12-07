@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eclipse Launcher: a Minecraft launcher for Windows</title>
+<meta name="description" content="A Minecraft launcher for Windows. Instances for vanilla, Fabric, Quilt, Forge and NeoForge, mods and modpacks from Modrinth, CurseForge, FTB, ATLauncher and Technic, and updates that install themselves.">
+<meta property="og:title" content="Eclipse Launcher">
+<meta property="og:description" content="A Minecraft launcher for Windows, with mods and modpacks from Modrinth, CurseForge, FTB, ATLauncher and Technic.">
+<meta property="og:image" content="https://ocean-vi.github.io/Eclipse-Launcher/img/library.webp">
+<meta name="theme-color" content="#030812">
+<link rel="icon" href="favicon.ico">
+<link rel="preload" href="fonts/inter-latin.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Eclipse Launcher home">
+    <img src="img/mark.png" alt="" width="28" height="28">
+    <span>Eclipse</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a href="#faq">Questions</a>
+    <a href="https://github.com/Ocean-vi/Eclipse-Launcher/releases">Releases</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="eclipse" aria-hidden="true">
+      <div class="corona"></div>
+      <div class="moon"></div>
+    </div>
+    <h1>Eclipse Launcher</h1>
+    <p class="lede">A Minecraft launcher for Windows. Make an instance for any version, add mods and modpacks from five sites, and play.</p>
+    <div class="cta">
+      <a class="download" id="download" href="https://github.com/Ocean-vi/Eclipse-Launcher/releases/latest">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download for Windows</span>
+      </a>
+      <p class="meta" id="meta">Windows 10 and 11, 64-bit. Free.</p>
+    </div>
+    <figure class="hero-shot">
+      <img src="img/library.webp" width="2560" height="1600" alt="The launcher's library, showing instances for Fabric, a modpack, vanilla, Horizon and Quilt">
+    </figure>
+  </section>
+
+  <section class="features" id="features" aria-label="Features">
+    <article class="feature">
+      <div class="copy">
+        <h2>Every version, every loader</h2>
+        <p>Each instance is its own Minecraft: its own version, mods, worlds, Java and memory. Pick vanilla, Fabric, Quilt, Forge or NeoForge, any release or snapshot.</p>
+        <ul>
+          <li>The right Java downloads by itself for each version.</li>
+          <li>Worlds, servers, screenshots and logs each have a tab. Back up a world or join a server in one click.</li>
+          <li>Turn a mod off without deleting it, or check every mod for updates at once.</li>
+        </ul>
+      </div>
+      <figure><img src="img/instance.webp" width="2560" height="1600" loading="lazy" alt="An instance's Content tab, listing its mods with switches to turn each one off"></figure>
+    </article>
+
+    <article class="feature flip">
+      <div class="copy">
+        <h2>Mods and modpacks from five sites</h2>
+        <p>Browse Modrinth and CurseForge for mods, resource packs and shaders, and Modrinth, CurseForge, FTB, ATLauncher and Technic for modpacks. Mods a pick needs come along with it.</p>
+        <ul>
+          <li>Filter a mod's versions by loader and Minecraft version.</li>
+          <li>Click a screenshot to zoom in without leaving the launcher.</li>
+          <li>If a pack has mods whose authors block other apps, you get a link for each one, and files you download are moved into place for you.</li>
+        </ul>
+      </div>
+      <figure><img src="img/browse.webp" width="2560" height="1600" loading="lazy" alt="Browse, showing mods from Modrinth with three of them ticked"></figure>
+    </article>
+
+    <article class="feature">
+      <div class="copy">
+        <h2>See which mods work together</h2>
+        <p>Already know a few mods you want? Tick them while you browse and the launcher shows every Minecraft version and loader they all run on. Then make an instance with all of them in one go.</p>
+      </div>
+      <figure><img src="img/compat.webp" width="2560" height="1600" loading="lazy" alt="A table of Minecraft versions and loaders with a tick for each picked mod that works there"></figure>
+    </article>
+
+    <article class="feature flip">
+      <div class="copy">
+        <h2>Bring your instances with you</h2>
+        <p>Import instances from the CurseForge app, Prism Launcher, MultiMC, the Minecraft Launcher, ATLauncher, GDLauncher and the Modrinth App, worlds and all. Their own copies stay where they are.</p>
+        <ul>
+          <li>Export any instance as a Modrinth or CurseForge pack, or as a server pack.</li>
+          <li>Shared settings keep your controls, video and sound the same in every instance.</li>
+          <li>Five themes, eight animated backgrounds and frosted glass you can tune.</li>
+        </ul>
+      </div>
+      <figure><img src="img/settings.webp" width="2560" height="1600" loading="lazy" alt="Appearance settings with the Glacier, Venom, Crimson, Nebula and Rainbow themes"></figure>
+    </article>
+  </section>
+
+  <section class="install" id="install">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li><strong>Download the installer</strong> from the button above, or from the <a href="https://github.com/Ocean-vi/Eclipse-Launcher/releases/latest">latest release</a>.</li>
+      <li><strong>Run it.</strong> It installs for your account only, so it doesn't ask for admin.</li>
+      <li><strong>If Windows SmartScreen appears,</strong> choose More info, then Run anyway. The installer isn't code-signed yet, so Windows doesn't recognise it.</li>
+      <li><strong>Sign in or don't.</strong> Sign in with Microsoft to play from the launcher, or skip it and the launcher hands each game over to the official Minecraft Launcher.</li>
+    </ol>
+    <p class="note">After that the launcher keeps itself up to date: when a new version is out it offers to install it, and checks the update's signature first.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Questions</h2>
+    <details>
+      <summary>Do I need to own Minecraft?</summary>
+      <p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition, or play through the official launcher, which signs you in itself.</p>
+    </details>
+    <details>
+      <summary>Where are my instances kept?</summary>
+      <p>In <code>%APPDATA%\EclipseLauncher</code>. Uninstalling or reinstalling the launcher leaves them there.</p>
+    </details>
+    <details>
+      <summary>Does it need a CurseForge account?</summary>
+      <p>No account, but CurseForge needs a free API key from console.curseforge.com, entered under Settings, Integrations. Modrinth, FTB, ATLauncher and Technic need nothing.</p>
+    </details>
+    <details>
+      <summary>What is Eclipse?</summary>
+      <p>Eclipse is also a visuals mod for Minecraft 26.3 on Fabric. The launcher comes with it, and any 26.3 Fabric instance can turn it on or off with one switch. It's never added on its own.</p>
+    </details>
+    <details>
+      <summary>Is it on macOS or Linux?</summary>
+      <p>Not yet. It's Windows only for now.</p>
+    </details>
+    <details>
+      <summary>Something broke. Where do I report it?</summary>
+      <p>Open an issue on <a href="https://github.com/Ocean-vi/Eclipse-Launcher/issues">GitHub</a> with what you did and what happened. The instance's Logs tab has the log to attach.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Eclipse Launcher. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  <p><a href="https://github.com/Ocean-vi/Eclipse-Launcher">GitHub</a> <a href="https://github.com/Ocean-vi/Eclipse-Launcher/releases">All releases</a></p>
+</footer>
+
+<script>
+// Points the button at the newest installer and says which version it is.
+fetch('https://api.github.com/repos/Ocean-vi/Eclipse-Launcher/releases/latest')
+  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then((rel) => {
+    const exe = (rel.assets || []).find((a) => /setup\.exe$/i.test(a.name));
+    if (!exe) return;
+    document.getElementById('download').href = exe.browser_download_url;
+    const mb = Math.round(exe.size / 1048576);
+    const version = String(rel.tag_name || '').replace(/^v/, '');
+    document.getElementById('meta').textContent = `Version ${version}, ${mb} MB. Windows 10 and 11, 64-bit. Free.`;
+  })
+  .catch(() => { /* the button still opens the latest release page */ });
+</script>
+</body>
+</html>
