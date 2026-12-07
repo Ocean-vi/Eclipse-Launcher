@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="gfx" aria-hidden="true"></canvas>
 
 <header class="top">
   <a class="brand" href="#top" aria-label="Eclipse Launcher home">
@@ -21,6 +22,7 @@
     <span>Eclipse</span>
   </a>
   <nav aria-label="Sections">
+    <a href="#look">Try the look</a>
     <a href="#features">Features</a>
     <a href="#install">Install</a>
     <a href="#faq">Questions</a>
@@ -30,7 +32,6 @@
 
 <main id="top">
   <section class="hero">
-    <div class="sky" aria-hidden="true"></div>
     <div class="eclipse" aria-hidden="true">
       <div class="corona"></div>
       <div class="moon"></div>
@@ -49,8 +50,18 @@
     </figure>
   </section>
 
+  <section class="look" id="look" aria-labelledby="look-title">
+    <div class="look-panel" data-glass data-radius="28">
+      <div class="look-intro">
+        <h2 id="look-title">Try the look</h2>
+        <p>This page is drawn by the launcher's own background and glass code. Pick a theme, a background and a glass style, and the whole page changes, the way the launcher does.</p>
+      </div>
+      <div class="look-controls" id="look-controls"></div>
+    </div>
+  </section>
+
   <section class="features" id="features" aria-label="Features">
-    <article class="feature">
+    <article class="feature" data-glass data-radius="28">
       <div class="copy">
         <h2>Every version, every loader</h2>
         <p>Each instance is its own Minecraft: its own version, mods, worlds, Java and memory. Pick vanilla, Fabric, Quilt, Forge or NeoForge, any release or snapshot.</p>
@@ -63,7 +74,7 @@
       <figure><img src="img/instance.webp" width="2560" height="1600" loading="lazy" alt="An instance's Content tab, listing its mods with switches to turn each one off"></figure>
     </article>
 
-    <article class="feature flip">
+    <article class="feature flip" data-glass data-radius="28">
       <div class="copy">
         <h2>Mods and modpacks from five sites</h2>
         <p>Browse Modrinth and CurseForge for mods, resource packs and shaders, and Modrinth, CurseForge, FTB, ATLauncher and Technic for modpacks.</p>
@@ -72,7 +83,7 @@
       <figure><img src="img/browse.webp" width="2560" height="1600" loading="lazy" alt="Browse, showing mods from Modrinth with three of them ticked"></figure>
     </article>
 
-    <article class="feature">
+    <article class="feature" data-glass data-radius="28">
       <div class="copy">
         <h2>See which mods work together</h2>
         <p>Already know a few mods you want? Tick them while you browse and the launcher shows every Minecraft version and loader they all run on. Then make an instance with all of them in one go.</p>
@@ -80,7 +91,7 @@
       <figure><img src="img/compat.webp" width="2560" height="1600" loading="lazy" alt="A table of Minecraft versions and loaders with a tick for each picked mod that works there"></figure>
     </article>
 
-    <article class="feature flip">
+    <article class="feature flip" data-glass data-radius="28">
       <div class="copy">
         <h2>Bring your instances with you</h2>
         <p>Import instances from the CurseForge app, Prism Launcher, MultiMC, the Minecraft Launcher, ATLauncher, GDLauncher and the Modrinth App, worlds and all. Their own copies stay where they are.</p>
@@ -94,7 +105,7 @@
     </article>
   </section>
 
-  <section class="install" id="install">
+  <section class="install" id="install" data-glass data-radius="28">
     <h2>Install</h2>
     <ol class="steps">
       <li><strong>Download the installer</strong> from the button above, or from the <a href="https://github.com/Ocean-vi/Eclipse-Launcher/releases/latest">latest release</a>.</li>
@@ -105,7 +116,7 @@
     <p class="note">After that the launcher keeps itself up to date: when a new version is out it offers to install it, and checks the update's signature first.</p>
   </section>
 
-  <section class="faq" id="faq">
+  <section class="faq" id="faq" data-glass data-radius="28">
     <h2>Questions</h2>
     <details>
       <summary>Do I need to own Minecraft?</summary>
@@ -139,19 +150,6 @@
   <p><a href="https://github.com/Ocean-vi/Eclipse-Launcher">GitHub</a> <a href="https://github.com/Ocean-vi/Eclipse-Launcher/releases">All releases</a></p>
 </footer>
 
-<script>
-// Points the button at the newest installer and says which version it is.
-fetch('https://api.github.com/repos/Ocean-vi/Eclipse-Launcher/releases/latest')
-  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-  .then((rel) => {
-    const exe = (rel.assets || []).find((a) => /setup\.exe$/i.test(a.name));
-    if (!exe) return;
-    document.getElementById('download').href = exe.browser_download_url;
-    const mb = Math.round(exe.size / 1048576);
-    const version = String(rel.tag_name || '').replace(/^v/, '');
-    document.getElementById('meta').textContent = `Version ${version}, ${mb} MB. Windows 10 and 11, 64-bit. Free.`;
-  })
-  .catch(() => { /* the button still opens the latest release page */ });
-</script>
+<script type="module" src="js/site.js"></script>
 </body>
 </html>

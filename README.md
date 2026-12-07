@@ -46,7 +46,7 @@ Get **`Eclipse-Launcher-<version>-setup.exe`** from the [latest release](https:/
 - Export any instance as a Modrinth pack, a CurseForge pack, or a server pack that leaves out client-only mods.
 - Change a key bind or video setting in one instance and every other instance gets it too.
 
-**Make it yours.** Pick from six themes and eight animated backgrounds, and adjust the frosted glass.
+**Make it yours.** Pick from six themes and eight animated backgrounds, and adjust the frosted glass. You can [try them on the website](https://ocean-vi.github.io/Eclipse-Launcher/#look), which is drawn by the same code.
 
 | | |
 |---|---|
