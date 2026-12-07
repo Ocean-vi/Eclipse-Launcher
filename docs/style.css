@@ -180,3 +180,4 @@ h1 {
   .corona { animation: none; }
   .download { transition: none; }
 }
+.feature p.more { margin-top: 14px; }

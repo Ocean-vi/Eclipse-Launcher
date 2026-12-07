@@ -28,14 +28,13 @@ Get **`Eclipse-Launcher-<version>-setup.exe`** from the [latest release](https:/
 
 **Instances.** Each instance is its own Minecraft, with its own version, mods, worlds, Java and memory.
 - Vanilla, Fabric, Quilt, Forge or NeoForge, on any release or snapshot.
-- The right Java downloads by itself for each version.
-- Each instance has tabs for its worlds, servers, screenshots and logs. You can back up a world or join a server in one click.
+- Play Horizon, the Rust rewrite of Minecraft 26.3, as its own kind of instance.
+- Mods you added by hand are recognised, so they get names, icons and updates like the rest.
+- Updates stay on the channel you chose: a release never "updates" to a beta.
 
 **Mods and modpacks.**
-- Mods, resource packs and shaders come from Modrinth and CurseForge. Mods your pick needs are installed with it.
+- Mods, resource packs and shaders come from Modrinth and CurseForge.
 - Modpacks come from Modrinth, CurseForge, FTB, ATLauncher and Technic.
-- Filter a mod's versions by loader and Minecraft version. Click a screenshot to zoom in.
-- Turn a mod off without deleting it, or check every mod for updates at once.
 - Some mod authors block other apps from downloading their files. When a pack has mods like that, the launcher gives you a link for each one, and moves the files into place when you download them.
 
 **See which mods work together.** Tick the mods you want while you browse. The launcher shows every Minecraft version and loader they all run on, and can make an instance with all of them in one go.
@@ -44,8 +43,8 @@ Get **`Eclipse-Launcher-<version>-setup.exe`** from the [latest release](https:/
 
 **Bring your instances with you.**
 - Import instances from the CurseForge app, Prism Launcher, MultiMC, the Minecraft Launcher, ATLauncher, GDLauncher and the Modrinth App, worlds and all.
-- Export any instance as a Modrinth pack, a CurseForge pack or a server pack.
-- Shared settings keep your controls, video and sound the same in every instance.
+- Export any instance as a Modrinth pack, a CurseForge pack, or a server pack that leaves out client-only mods.
+- Change a key bind or video setting in one instance and every other instance gets it too.
 
 **Make it yours.** Pick from five themes and eight animated backgrounds, and adjust the frosted glass.
 
