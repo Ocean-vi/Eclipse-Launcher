@@ -64,7 +64,7 @@ if (stage && picker) {
     buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
     const img = await load(i);
     if (current !== i) return;
-    const next = el('img', { class: 'sky-img', src: img.src, width: '1600', height: '900', alt: `A grassy hill under the ${name} sky: ${desc}` });
+    const next = el('img', { class: 'sky-img', src: img.src, width: '1600', height: '900', alt: `A flat deepslate floor under the ${name} sky: ${desc}` });
     stage.insertBefore(next, stage.querySelector('.sky-caption'));
     // Fade the new sky in over the old one, then drop the old one.
     requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('on')));
@@ -120,7 +120,7 @@ if (compare) {
   document.querySelectorAll('#grade-pick .choice').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('#grade-pick .choice').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
     after.src = `img/client/${b.dataset.look}.jpg`;
-    after.alt = `The same hill with the ${b.textContent} look`;
+    after.alt = `The same floor with the ${b.textContent} look`;
     tag.textContent = b.textContent;
   }));
   // Once, when it first comes into view, the divide sweeps across to show there are two pictures.
