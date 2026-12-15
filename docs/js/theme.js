@@ -69,7 +69,7 @@ export function defaultAppearance() {
     theme: 'eclipse',
     customThemes: [],
     glass: { preset: 'liquid', ...GLASS_PRESETS.liquid.values },
-    background: { style: 'liquid', animated: true, stars: true, cursorLight: true, brightness: 100 },
+    background: { style: 'liquid', animated: true, stars: true, cursorLight: true, parallax: true, brightness: 100 },
     uiScale: 100,
     reduceMotion: false,
   };

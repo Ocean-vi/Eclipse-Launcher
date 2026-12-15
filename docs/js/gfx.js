@@ -27,6 +27,8 @@ uniform vec2 uMouse;
 uniform float uBrightness;
 uniform float uStars;
 uniform float uCursorLight;
+// 1 lets the background lean toward the mouse; 0 keeps it still (the cursor light still follows).
+uniform float uParallax;
 
 float hash12(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -56,7 +58,7 @@ void main() {
   vec3 A = uA; vec3 B = uB; float t = uTime;
   vec2 uv = vec2(vUv.x, 1.0 - vUv.y);
   vec2 p = vec2(uv.x * uAspect, uv.y);
-  vec2 drift = (uMouse - 0.5) * 0.04;
+  vec2 drift = (uMouse - 0.5) * 0.04 * uParallax;
   vec3 base = mix(vec3(0.020, 0.022, 0.035), vec3(0.035, 0.030, 0.055), uv.y);
   vec3 col = base;
   if (uStyle == 0) {
@@ -357,7 +359,7 @@ export class Gfx {
     this.glass = compile(gl, GLASS_VS, GLASS_FS);
     this.vao = gl.createVertexArray();
     this.colors = [hexToRgb('#FFFFFF'), hexToRgb('#000000')];
-    this.background = { style: 'liquid', animated: true, stars: true, cursorLight: true, brightness: 100 };
+    this.background = { style: 'liquid', animated: true, stars: true, cursorLight: true, parallax: true, brightness: 100 };
     this.glassStyle = null;
     this.mouse = [-10000, -10000];
     this.focused = document.hasFocus();
@@ -481,6 +483,7 @@ export class Gfx {
       gl.uniform1f(p.u.uBrightness, (b.brightness ?? 100) / 100);
       gl.uniform1f(p.u.uStars, b.stars ? 1 : 0);
       gl.uniform1f(p.u.uCursorLight, b.cursorLight ? 1 : 0);
+      gl.uniform1f(p.u.uParallax, b.parallax === false ? 0 : 1);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       const softness = g.softness ?? 8;

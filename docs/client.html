@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eclipse client: a visuals mod for Minecraft</title>
+<meta name="description" content="Eclipse is a visuals mod for Minecraft 26.4, 26.3, 1.21.11, 1.21.1, 1.20.1 and 1.8.9 on Fabric: animated skies, colour grading, a glass interface, a HUD editor, cosmetics and a music player with synced lyrics.">
+<meta property="og:title" content="Eclipse client">
+<meta property="og:description" content="Animated skies, colour grading, a glass interface, a HUD editor, cosmetics and a music player with lyrics, for six Minecraft versions.">
+<meta property="og:image" content="https://ocean-vi.github.io/Eclipse-Launcher/img/client/sky-synthwave.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico">
+<link rel="preload" href="fonts/inter-latin.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="img/client/sky-synthwave.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="client-page">
+<canvas id="gfx" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Eclipse home">
+    <img src="img/mark.png" alt="" width="28" height="28">
+    <span>Eclipse</span>
+  </a>
+  <nav aria-label="Pages">
+    <a class="keep" href="index.html">Launcher</a>
+    <a href="client.html" aria-current="page">Client</a>
+    <a href="#modules">Modules</a>
+    <a href="#get">Get it</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- The sky switcher: the same spot in the same world, under each of the Skybox styles. -->
+  <section class="sky-hero" aria-labelledby="client-title">
+    <div class="sky-copy">
+      <h1 id="client-title">Eclipse client</h1>
+      <p class="lede">A visuals mod for Minecraft. It changes how the game looks and feels, and never how it plays.</p>
+    </div>
+    <figure class="sky-stage" id="sky-stage">
+      <img class="sky-img on" src="img/client/sky-synthwave.jpg" width="1600" height="900" alt="A grassy hill under the Synthwave sky: a striped sun on a purple horizon">
+      <figcaption class="sky-caption">
+        <span class="sky-label">Skybox</span>
+        <span class="sky-name" id="sky-name" aria-live="polite">Synthwave</span>
+      </figcaption>
+      <div class="sky-progress" aria-hidden="true"><i id="sky-bar"></i></div>
+    </figure>
+    <div class="sky-picker" id="sky-picker" role="group" aria-label="Sky styles"></div>
+    <p class="sky-note">Fifteen animated skies, or your own picture. They reach all the way round, under the world too.</p>
+  </section>
+
+  <section class="versions" aria-label="Minecraft versions">
+    <p>Runs on Fabric for</p>
+    <ul>
+      <li>26.4</li><li>26.3</li><li>1.21.11</li><li>1.21.1</li><li>1.20.1</li><li>1.8.9</li>
+    </ul>
+  </section>
+
+  <section class="compare-wrap" aria-labelledby="grade-title">
+    <div class="compare-copy">
+      <h2 id="grade-title">Give the world a look</h2>
+      <p>Color Grading tints the whole picture the way a film does: vivid, cinematic, warm, cool, noir, pastel, retro, night or neon. Drag across the picture to compare.</p>
+      <div class="choices" id="grade-pick" role="group" aria-label="Look">
+        <button type="button" class="choice" data-look="cinematic" aria-pressed="true">Cinematic</button>
+        <button type="button" class="choice" data-look="vivid" aria-pressed="false">Vivid</button>
+      </div>
+    </div>
+    <figure class="compare" id="compare" style="--cut: 50%">
+      <img src="img/client/plain.jpg" width="1600" height="900" loading="lazy" alt="The hill with Minecraft's own colours">
+      <img class="after" id="compare-after" src="img/client/cinematic.jpg" width="1600" height="900" loading="lazy" alt="The same hill with the Cinematic look">
+      <span class="tag left">Minecraft</span>
+      <span class="tag right" id="compare-tag">Cinematic</span>
+      <input class="cut" id="compare-cut" type="range" min="0" max="100" value="50" aria-label="Compare: drag to show more of either picture">
+      <span class="handle" aria-hidden="true"></span>
+    </figure>
+  </section>
+
+  <section class="duo" aria-label="Menus">
+    <article class="shot-card" data-glass data-radius="28">
+      <figure><img src="img/client/modules.jpg" width="1600" height="900" loading="lazy" alt="Eclipse's module menu: cards for Air Effects, Block Outline, Cosmetics and more, each with a switch"></figure>
+      <div class="copy">
+        <h2>Everything in one glass menu</h2>
+        <p>Press Right Shift. Search, switch modules on with a click, and right-click one for its settings. Star the ones you use most, or save the whole set as a profile and share it.</p>
+      </div>
+    </article>
+    <article class="shot-card" data-glass data-radius="28">
+      <figure><img src="img/client/hud-editor.jpg" width="1600" height="900" loading="lazy" alt="The HUD editor with FPS, keystrokes, armour and a Now Playing card with lyrics"></figure>
+      <div class="copy">
+        <h2>A HUD you arrange yourself</h2>
+        <p>Drag FPS, keystrokes, armour, potions, coordinates and a dozen more where you want them. The Now Playing card shows what Spotify or your browser is playing, with lyrics that light up as they’re sung.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="spread" aria-labelledby="look-title">
+    <figure class="spread-shot"><img src="img/client/cosmetics.jpg" width="1600" height="900" loading="lazy" alt="A player in third person with a glowing halo and grey angel wings"></figure>
+    <div class="spread-copy" data-glass data-radius="28">
+      <h2 id="look-title">Yours to see</h2>
+      <p>Wings, halos, horns, orbs and capes in your theme’s colours. Hand Chams turn your sword into galaxy, chrome or fire. Cosmetics are drawn on your screen only, so other players see the game as it is.</p>
+    </div>
+  </section>
+
+  <section class="spread flip" aria-labelledby="glass-title">
+    <figure class="spread-shot"><img src="img/client/glass-options.jpg" width="1600" height="900" loading="lazy" alt="Minecraft's Options screen in Eclipse's frosted glass style"></figure>
+    <div class="spread-copy" data-glass data-radius="28">
+      <h2 id="glass-title">The whole game matches</h2>
+      <p>Glass UI restyles Minecraft’s own menus, tooltips, chat and HUD in the same frosted glass. Pick a font, a theme and how strong the glass is, and every screen follows.</p>
+    </div>
+  </section>
+
+  <section class="modules" id="modules" aria-labelledby="modules-title">
+    <div class="modules-head">
+      <h2 id="modules-title">Every module</h2>
+      <p>Forty-one modules and sixteen HUD elements. Apart from the font, the glass, the title screen and a few HUD elements, they start switched off, so you add what you like.</p>
+    </div>
+    <div class="module-cols" id="module-cols"></div>
+  </section>
+
+  <section class="fair" data-glass data-radius="28" aria-labelledby="fair-title">
+    <h2 id="fair-title">Fair on every server</h2>
+    <p>Eclipse only changes what you see. Nothing in it moves for you, aims for you, shows players through walls or reads what other players can’t. Zoom, Fullbright and Time Changer only change your own picture, the way a resource pack would.</p>
+  </section>
+
+  <section class="get" id="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get it with the launcher</h2>
+    <p>Eclipse comes with Eclipse Launcher. Make a Fabric instance on a supported version, turn on the Eclipse switch, and press Play. The launcher adds Fabric API and a set of speed mods (Sodium, Lithium, FerriteCore, ImmediatelyFast and Entity Culling) for you, and keeps them up to date.</p>
+    <div class="cta">
+      <a class="download" id="download" href="https://github.com/Ocean-vi/Eclipse-Launcher/releases/latest">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download Eclipse Launcher</span>
+      </a>
+      <p class="meta" id="meta">Windows 10 and 11, 64-bit. Free.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Eclipse. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  <p><a href="index.html">Launcher</a> <a href="https://github.com/Ocean-vi/Eclipse-Launcher">GitHub</a> <a href="https://github.com/Ocean-vi/Eclipse-Launcher/releases">All releases</a></p>
+</footer>
+
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/client.js"></script>
+</body>
+</html>

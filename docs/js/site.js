@@ -126,8 +126,51 @@ fetch('https://api.github.com/repos/Ocean-vi/Eclipse-Launcher/releases/latest')
   .then((rel) => {
     const exe = (rel.assets || []).find((a) => /setup\.exe$/i.test(a.name));
     if (!exe) return;
-    document.getElementById('download').href = exe.browser_download_url;
+    const button = document.getElementById('download');
+    const meta = document.getElementById('meta');
+    if (!button || !meta) return;
+    button.href = exe.browser_download_url;
     const version = String(rel.tag_name || '').replace(/^v/, '');
-    document.getElementById('meta').textContent = `Version ${version}, ${Math.round(exe.size / 1048576)} MB. Windows 10 and 11, 64-bit. Free.`;
+    meta.textContent = `Version ${version}, ${Math.round(exe.size / 1048576)} MB. Windows 10 and 11, 64-bit. Free.`;
   })
   .catch(() => { /* the button still opens the latest release page */ });
+
+// ---------- motion on the home page ----------
+
+// The launcher picture stands up from lying back as it scrolls into view.
+const heroShot = document.querySelector('.hero-shot img');
+if (heroShot && !reduceMotion.matches) {
+  let queued = false;
+  const tilt = () => {
+    queued = false;
+    const r = heroShot.getBoundingClientRect();
+    const t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.9)));
+    heroShot.style.setProperty('--tilt', `${(14 * (1 - t)).toFixed(2)}deg`);
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(tilt); } }, { passive: true });
+  tilt();
+}
+
+// The client teaser runs through a few skies while it's on screen.
+const teaser = document.getElementById('teaser-view');
+if (teaser && !reduceMotion.matches) {
+  const skies = ['synthwave', 'aurora', 'eclipse', 'sunset', 'crystal', 'nebula'];
+  let i = 0;
+  let timer = 0;
+  const step = () => {
+    i = (i + 1) % skies.length;
+    const img = new Image();
+    img.src = `img/client/sky-${skies[i]}.jpg`;
+    img.alt = 'Minecraft under one of Eclipse’s animated skies';
+    img.decode().catch(() => {}).then(() => {
+      teaser.append(img);
+      requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add('on')));
+      const old = [...teaser.querySelectorAll('img')].filter((n) => n !== img);
+      setTimeout(() => old.forEach((n) => n.remove()), 1200);
+    });
+  };
+  new IntersectionObserver(([e]) => {
+    clearInterval(timer);
+    if (e.isIntersecting) timer = setInterval(() => { if (!document.hidden) step(); }, 3200);
+  }, { threshold: 0.4 }).observe(teaser);
+}

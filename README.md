@@ -62,7 +62,7 @@ You can also skip signing in. The launcher then hands each game over to the offi
 
 - **Your instances** are in `%APPDATA%\EclipseLauncher`. Uninstalling or reinstalling keeps them.
 - **CurseForge** needs a free API key from [console.curseforge.com](https://console.curseforge.com). Enter it under **Settings → Integrations**. Modrinth, FTB, ATLauncher and Technic need nothing.
-- **Eclipse** is also a visuals mod for Minecraft 26.3 on Fabric. The launcher comes with it, and any 26.3 Fabric instance can turn it on or off with one switch. It's never added without you turning it on.
+- **Eclipse** is also a visuals mod for Minecraft 26.4, 26.3, 1.21.11, 1.21.1, 1.20.1 and 1.8.9 on Fabric ([see what it does](https://ocean-vi.github.io/Eclipse-Launcher/client.html)). The launcher comes with it, and any Fabric instance on one of those versions can turn it on or off with one switch. With it on, the launcher also adds Sodium, Lithium, FerriteCore, ImmediatelyFast and Entity Culling (not on 1.8.9). It's never added without you turning it on.
 - **Windows only** for now.
 
 ## Problems
