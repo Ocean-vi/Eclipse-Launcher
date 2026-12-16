@@ -150,7 +150,7 @@ const MODULES = {
     ['Air Effects', 'Fireflies, embers, snow or petals drifting around you.'],
     ['Block Outline', 'Colour, width and a soft fill for the outline of the block you look at.'],
     ['Break Animation', 'Shows mining progress around the crosshair.'],
-    ['Cosmetics', 'Wings, a halo, horns, orbs and a cape, in your theme colours. Only you see them.'],
+    ['Cosmetics', 'Wings of light, an aura, a halo and a cape. Only you see them.'],
     ['Crosshair', 'A custom crosshair with styles, outline, hit flash and theme colours.'],
     ['Death Effects', 'Plays an effect where your kill dies, and when you die.'],
     ['Font', 'Replaces the pixel font everywhere: Inter, Barlow, Poppins or your own.'],

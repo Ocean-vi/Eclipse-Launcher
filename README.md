@@ -19,7 +19,7 @@
 
 Get **`Eclipse-Launcher-<version>-setup.exe`** from the [latest release](https://github.com/Ocean-vi/Eclipse-Launcher/releases/latest) and run it.
 
-- Windows 10 or 11, 64-bit. About 45 MB.
+- Windows 10 or 11, 64-bit. About 50 MB.
 - It installs for your account only, so it doesn't ask for admin.
 - The installer isn't code-signed yet, so Windows SmartScreen may warn you. Choose **More info**, then **Run anyway**.
 - The launcher updates itself after that. When a new version is out it offers to install it, and it checks the update's signature first.
@@ -31,10 +31,12 @@ Get **`Eclipse-Launcher-<version>-setup.exe`** from the [latest release](https:/
 - Play Horizon, the Rust rewrite of Minecraft 26.3, as its own kind of instance.
 - Mods you added by hand are recognised, so they get names, icons and updates like the rest.
 - Updates stay on the channel you chose: a release never "updates" to a beta.
+- Star the instances you play most to keep them first, or put one on your desktop to start it with a double-click.
 
 **Mods and modpacks.**
 - Mods, resource packs and shaders come from Modrinth and CurseForge.
 - Modpacks come from Modrinth, CurseForge, FTB, ATLauncher and Technic.
+- Narrow Modrinth and CurseForge down by as many categories as you like.
 - Some mod authors block other apps from downloading their files. When a pack has mods like that, the launcher gives you a link for each one, and moves the files into place when you download them.
 
 **See which mods work together.** Tick the mods you want while you browse. The launcher shows every Minecraft version and loader they all run on, and can make an instance with all of them in one go.
@@ -45,6 +47,8 @@ Get **`Eclipse-Launcher-<version>-setup.exe`** from the [latest release](https:/
 - Import instances from the CurseForge app, Prism Launcher, MultiMC, the Minecraft Launcher, ATLauncher, GDLauncher and the Modrinth App, worlds and all.
 - Export any instance as a Modrinth pack, a CurseForge pack, or a server pack that leaves out client-only mods.
 - Change a key bind or video setting in one instance and every other instance gets it too.
+
+**Servers and crashes.** The Servers tab shows who's online, the ping and each server's message before you join. When the game crashes, the launcher says why in plain words and offers the fix, like finding a missing mod.
 
 **Make it yours.** Pick from six themes and eight animated backgrounds, and adjust the frosted glass. You can [try them on the website](https://ocean-vi.github.io/Eclipse-Launcher/#look), which is drawn by the same code.
 
@@ -62,7 +66,7 @@ You can also skip signing in. The launcher then hands each game over to the offi
 
 - **Your instances** are in `%APPDATA%\EclipseLauncher`. Uninstalling or reinstalling keeps them.
 - **CurseForge** needs a free API key from [console.curseforge.com](https://console.curseforge.com). Enter it under **Settings → Integrations**. Modrinth, FTB, ATLauncher and Technic need nothing.
-- **Eclipse** is also a visuals mod for Minecraft 26.4, 26.3, 1.21.11, 1.21.1, 1.20.1 and 1.8.9 on Fabric ([see what it does](https://ocean-vi.github.io/Eclipse-Launcher/client.html)). The launcher comes with it, and any Fabric instance on one of those versions can turn it on or off with one switch. With it on, the launcher also adds Sodium, Lithium, FerriteCore, ImmediatelyFast and Entity Culling (not on 1.8.9). It's never added without you turning it on.
+- **Eclipse** is also a visuals mod for Minecraft 26.4, 26.3, 1.21.11, 1.21.1, 1.20.1 and 1.8.9 on Fabric ([see what it does](https://ocean-vi.github.io/Eclipse-Launcher/client.html)). The launcher comes with it, and any Fabric instance on one of those versions can turn it on or off with one switch. With it on, the launcher also adds Sodium, Lithium, FerriteCore, ImmediatelyFast and Entity Culling (not on 1.8.9). It's never added without you turning it on. Every Eclipse instance shares the same settings and profiles, and the launcher's **Eclipse** tab changes them while the game is closed.
 - **Windows only** for now.
 
 ## Problems
