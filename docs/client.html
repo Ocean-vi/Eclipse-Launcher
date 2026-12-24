@@ -104,11 +104,18 @@
   </section>
 
   <section class="modules" id="modules" aria-labelledby="modules-title">
-    <div class="modules-head">
-      <h2 id="modules-title">Every module</h2>
-      <p>Forty-two modules and sixteen HUD elements. Apart from the font, the glass, the title screen and a few HUD elements, they start switched off, so you add what you like.</p>
+    <h2 id="modules-title">Try every module</h2>
+    <div class="player" id="player">
+      <div class="player-view">
+        <div class="player-screen" id="player-screen"></div>
+        <div class="player-line" aria-live="polite"><h3 id="player-name"></h3><p id="player-text"></p></div>
+      </div>
+      <div class="player-pick">
+        <div class="player-tabs" id="player-tabs" role="group" aria-label="Kinds of module"></div>
+        <div class="player-tiles" id="player-tiles" role="group"></div>
+      </div>
     </div>
-    <div class="module-cols" id="module-cols"></div>
+    <noscript><p>The modules show here with JavaScript on.</p></noscript>
   </section>
 
   <section class="fair" data-glass data-radius="28" aria-labelledby="fair-title">
