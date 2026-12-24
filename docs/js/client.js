@@ -1,4 +1,4 @@
-// The client page: the sky switcher, the before-and-after picture and the module list.
+// The client page: the sky switcher, the cosmetics and knives, and the module list.
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -25,6 +25,7 @@ const SKIES = [
   ['matrix', 'Matrix', 'falling green code'],
   ['liquid', 'Liquid', 'flowing blue and violet colour'],
   ['contours', 'Contours', 'green contour lines like a map'],
+  ['clouds', 'Clouds', 'soft pink and blue clouds'],
   ['plasma', 'Plasma', 'red and blue plasma'],
 ];
 const STEP_MS = 4200;
@@ -64,7 +65,7 @@ if (stage && picker) {
     buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
     const img = await load(i);
     if (current !== i) return;
-    const next = el('img', { class: 'sky-img', src: img.src, width: '1600', height: '900', alt: `A flat deepslate floor under the ${name} sky: ${desc}` });
+    const next = el('img', { class: 'sky-img', src: img.src, width: '1600', height: '900', alt: `The ${name} sky: ${desc}` });
     stage.insertBefore(next, stage.querySelector('.sky-caption'));
     // Fade the new sky in over the old one, then drop the old one.
     requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('on')));
@@ -108,39 +109,75 @@ if (stage && picker) {
   load(1);
 }
 
-// ---------- before and after ----------
+// ---------- cosmetics and knives ----------
 
-const compare = document.getElementById('compare');
-if (compare) {
-  const cut = document.getElementById('compare-cut');
-  const after = document.getElementById('compare-after');
-  const tag = document.getElementById('compare-tag');
-  const set = (v) => compare.style.setProperty('--cut', `${v}%`);
-  cut.addEventListener('input', () => set(cut.value));
-  document.querySelectorAll('#grade-pick .choice').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('#grade-pick .choice').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-    after.src = `img/client/${b.dataset.look}.jpg`;
-    after.alt = `The same floor with the ${b.textContent} look`;
-    tag.textContent = b.textContent;
-  }));
-  // Once, when it first comes into view, the divide sweeps across to show there are two pictures.
-  if (!reduceMotion.matches) {
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const sweep = (now) => {
-        if (document.activeElement === cut) return;
-        const t = Math.min(1, (now - t0) / 1600);
-        const v = 50 + Math.sin(t * Math.PI * 2) * 22 * (1 - t);
-        set(v);
-        cut.value = v;
-        if (t < 1) requestAnimationFrame(sweep);
-      };
-      requestAnimationFrame(sweep);
-    }, { threshold: 0.6 });
-    io.observe(compare);
+// One picture out of a set, swapped by grouped buttons. make(item) gives the new picture; it fades in over the old one
+// once it's ready.
+function wardrobe(stageId, pickerId, groups, make, onPick) {
+  const stage = document.getElementById(stageId);
+  const picker = document.getElementById(pickerId);
+  if (!stage || !picker) return;
+  const buttons = [];
+  let current = groups[0][1][0];
+  async function show(item, button) {
+    if (item === current) return;
+    current = item;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    if (onPick) onPick(item);
+    const [next, ready] = make(item);
+    await ready;
+    if (current !== item) return;
+    const old = [...stage.children];
+    stage.append(next);
+    requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('on')));
+    setTimeout(() => old.forEach((n) => n.remove()), 500);
   }
+  for (const [title, items] of groups) {
+    const row = el('div', { class: 'choices', role: 'group', 'aria-label': title || 'Knife' });
+    for (const item of items) {
+      const b = el('button', { type: 'button', class: 'choice', 'aria-pressed': String(item === current), onclick: () => show(item, b) }, item[1]);
+      buttons.push(b);
+      row.append(b);
+    }
+    picker.append(el('div', { class: 'ward-group' }, title ? el('h3', null, title) : null, row));
+  }
+}
+
+wardrobe('wear-stage', 'wear-picker', [
+  ['Wings', [['wings-dragon', 'Dragon', 'wearing the Dragon wings'], ['wings-falcon', 'Falcon', 'wearing the Falcon wings'], ['wings-steel', 'Steel', 'wearing the Steel wings'],
+    ['wings-wraith', 'Wraith', 'wearing the Wraith wings'], ['wings-phoenix', 'Phoenix', 'wearing the Phoenix wings']]],
+  ['On your back', [['back-katanas', 'Katanas', 'with two crossed katanas on his back'], ['back-greatsword', 'Greatsword', 'with a greatsword on his back']]],
+  ['Aura and halo', [['aura-flames', 'Flames', 'with fire round his feet'], ['aura-storm', 'Storm', 'with lightning round him'], ['aura-runes', 'Runes', 'on a glowing circle of runes'],
+    ['halo', 'Double halo', 'with two glowing rings over his head']]],
+], ([id, , what]) => {
+  const img = el('img', { src: `img/client/wear-${id}.jpg`, width: '1200', height: '900', alt: `Steve from behind, ${what}` });
+  return [img, img.decode().catch(() => {})];
+});
+
+const knifeStage = document.getElementById('knife-stage');
+let knivesInView = false;
+// Plays only on screen, and not on its own for people who asked for less motion (they get the controls instead).
+const playKnife = () => {
+  const video = knifeStage && knifeStage.lastElementChild;
+  if (!video) return;
+  if (reduceMotion.matches) video.controls = true;
+  else if (knivesInView && !document.hidden) video.play().catch(() => {});
+  else video.pause();
+};
+wardrobe('knife-stage', 'knife-picker', [
+  ['', [['butterfly', 'Butterfly', 'The handles flip open and shut round the blade.'], ['karambit', 'Karambit', 'A curved claw that spins on its finger ring.'],
+    ['eclipse', 'Eclipse', 'Crystal shards break apart, circle a black moon and snap back together.'], ['wyrmfang', 'Wyrmfang', 'A dragon’s head with a lava blade. It beats its wings and breathes fire.'],
+    ['volt', 'Volt', 'Two rails open with lightning between them, then relight the blade.']]],
+], ([id, name]) => {
+  const video = el('video', { src: `img/client/knife-${id}.mp4`, poster: `img/client/knife-${id}.jpg`, width: '960', height: '720', loop: '', playsinline: '', preload: 'auto', 'aria-label': `The ${name} knife’s inspect animation` });
+  video.muted = true;
+  const ready = new Promise((done) => { video.addEventListener('loadeddata', done, { once: true }); video.addEventListener('error', done, { once: true }); setTimeout(done, 2500); });
+  ready.then(() => requestAnimationFrame(playKnife));
+  return [video, ready];
+}, ([, , text]) => { document.getElementById('knife-text').textContent = text; });
+if (knifeStage) {
+  new IntersectionObserver(([e]) => { knivesInView = e.isIntersecting; playKnife(); }, { threshold: 0.3 }).observe(knifeStage);
+  document.addEventListener('visibilitychange', playKnife);
 }
 
 // ---------- every module ----------
@@ -150,7 +187,7 @@ const MODULES = {
     ['Air Effects', 'Fireflies, embers, snow or petals drifting around you.'],
     ['Block Outline', 'Colour, width and a soft fill for the outline of the block you look at.'],
     ['Break Animation', 'Shows mining progress around the crosshair.'],
-    ['Cosmetics', 'Wings of light, an aura, a halo and a cape. Only you see them.'],
+    ['Cosmetics', 'Wings, swords, a halo, an aura and a cape. Only you see them.'],
     ['Crosshair', 'A custom crosshair with styles, outline, hit flash and theme colours.'],
     ['Death Effects', 'Plays an effect where your kill dies, and when you die.'],
     ['Font', 'Replaces the pixel font everywhere: Inter, Barlow, Poppins or your own.'],
@@ -164,6 +201,7 @@ const MODULES = {
     ['Hit Sounds', 'A sound when your hit lands and when you get a kill.'],
     ['Item Physics', 'Dropped items tumble as they fall and lie flat.'],
     ['Jump Circles', 'A glowing ring spreads out on the ground when you jump.'],
+    ['Knives', 'A knife in your hand instead of your sword, with its own animations.'],
     ['Low Health', 'Red pulsing screen edges when you’re low.'],
     ['Main Menu', 'An animated title screen with a glass sidebar.'],
     ['Nametags', 'See your own nametag, and restyle every nametag.'],

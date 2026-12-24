@@ -299,23 +299,21 @@ h2 { margin: 0 0 14px; color: var(--text); font-weight: 600; font-size: clamp(1.
 .versions li { padding: 6px 14px; border-radius: 999px; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums;
   background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
 
-/* Before and after */
-.compare-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
-.compare-copy p { margin: 0 0 20px; max-width: 26rem; }
-.compare { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: calc(22px * var(--round)); overflow: hidden; border: 1px solid var(--line);
-  box-shadow: 0 30px 90px -30px rgba(0, 0, 0, 0.85); user-select: none; }
-.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.compare .after { clip-path: inset(0 0 0 var(--cut)); }
-.compare .tag { position: absolute; top: 14px; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; color: #fff; background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: none; }
-.compare .tag.left { left: 14px; }
-.compare .tag.right { right: 14px; }
-.compare .handle { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 16px rgba(255, 255, 255, 0.6); pointer-events: none; }
-.compare .handle::after { content: ''; position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center no-repeat;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); }
-.compare .cut { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
-.compare:has(.cut:focus-visible) .handle::after { outline: 2px solid var(--p); outline-offset: 3px; }
+/* Cosmetics and knives: a picture and the choices that change it */
+.wardrobe { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: center; scroll-margin-top: 110px; }
+.wardrobe.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.wardrobe.flip .ward-stage { order: 2; }
+.ward-stage { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: calc(24px * var(--round)); overflow: hidden; background: #05060a;
+  border: 1px solid var(--line); box-shadow: 0 30px 90px -30px rgba(0, 0, 0, 0.85); }
+.ward-stage > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s ease; }
+.ward-stage > .on { opacity: 1; }
+.ward-copy p { margin: 0 0 22px; max-width: var(--measure); }
+.ward-group + .ward-group { margin-top: 18px; }
+.ward-group h3 { margin: 0 0 8px; color: var(--text); font-size: 0.95rem; font-weight: 600; }
+.ward-copy .ward-text { margin: 18px 0 0; min-height: 3.2em; color: var(--text); }
+.ward-copy .ward-note { margin: 8px 0 0; font-size: 0.92rem; color: var(--faint); }
+/* The two belong together: closer than other sections. */
+.client-page main > .wardrobe.flip { margin-top: clamp(-56px, -4vw, -20px); }
 
 /* Two menus side by side */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 3vw, 28px); }
@@ -358,7 +356,8 @@ h2 { margin: 0 0 14px; color: var(--text); font-weight: 600; font-size: clamp(1.
 .get .cta { margin-top: 28px; }
 
 @media (max-width: 900px) {
-  .compare-wrap, .duo, .module-cols, .client-teaser { grid-template-columns: 1fr; }
+  .wardrobe, .wardrobe.flip, .duo, .module-cols, .client-teaser { grid-template-columns: 1fr; }
+  .wardrobe.flip .ward-stage { order: 0; }
   .spread, .spread.flip { display: grid; grid-template-columns: 1fr; gap: 16px; }
   .spread-shot, .spread-copy, .spread.flip .spread-shot, .spread.flip .spread-copy { grid-column: 1; grid-row: auto; margin: 0; }
   .module { grid-template-columns: 1fr; gap: 2px; }
@@ -366,6 +365,6 @@ h2 { margin: 0 0 14px; color: var(--text); font-weight: 600; font-size: clamp(1.
 
 @media (prefers-reduced-motion: reduce) {
   .hero .moon, .hero .corona, .hero h1, .hero .lede, .hero .cta, .sky-copy h1, .sky-copy .lede, .sky-stage, .sky-name.swap { animation: none; }
-  .sky-img, .teaser-view img, .shot-card figure img, .hero-shot img { transition: none; }
+  .sky-img, .ward-stage > *, .teaser-view img, .shot-card figure img, .hero-shot img { transition: none; }
   .shot-card:hover figure img { transform: none; }
 }

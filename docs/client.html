@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eclipse client: a visuals mod for Minecraft</title>
-<meta name="description" content="Eclipse is a visuals mod for Minecraft 26.4, 26.3, 1.21.11, 1.21.1, 1.20.1 and 1.8.9 on Fabric: animated skies, colour grading, a glass interface, a HUD editor, cosmetics and a music player with synced lyrics.">
+<meta name="description" content="Eclipse is a visuals mod for Minecraft 26.4, 26.3, 1.21.11, 1.21.1, 1.20.1 and 1.8.9 on Fabric: animated skies, wings and other cosmetics, knives with animations, a glass interface, a HUD editor and a music player with synced lyrics.">
 <meta property="og:title" content="Eclipse client">
-<meta property="og:description" content="Animated skies, colour grading, a glass interface, a HUD editor, cosmetics and a music player with lyrics, for six Minecraft versions.">
+<meta property="og:description" content="Animated skies, wings, knives, a glass interface, a HUD editor and a music player with lyrics, for six Minecraft versions.">
 <meta property="og:image" content="https://ocean-vi.github.io/Eclipse-Launcher/img/client/sky-synthwave.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico">
@@ -25,6 +25,7 @@
   <nav aria-label="Pages">
     <a class="keep" href="index.html">Launcher</a>
     <a href="client.html" aria-current="page">Client</a>
+    <a href="#cosmetics">Cosmetics</a>
     <a href="#modules">Modules</a>
     <a href="#get">Get it</a>
   </nav>
@@ -38,7 +39,7 @@
       <p class="lede">A visuals mod for Minecraft. It changes how the game looks and feels, and never how it plays.</p>
     </div>
     <figure class="sky-stage" id="sky-stage">
-      <img class="sky-img on" src="img/client/sky-synthwave.jpg" width="1600" height="900" alt="A flat deepslate floor under the Synthwave sky: a striped sun on a purple horizon">
+      <img class="sky-img on" src="img/client/sky-synthwave.jpg" width="1600" height="900" alt="The Synthwave sky: a striped sun on a purple horizon">
       <figcaption class="sky-caption">
         <span class="sky-label">Skybox</span>
         <span class="sky-name" id="sky-name" aria-live="polite">Synthwave</span>
@@ -56,23 +57,29 @@
     </ul>
   </section>
 
-  <section class="compare-wrap" aria-labelledby="grade-title">
-    <div class="compare-copy">
-      <h2 id="grade-title">Give the world a look</h2>
-      <p>Color Grading tints the whole picture the way a film does: vivid, cinematic, warm, cool, noir, pastel, retro, night or neon. Drag across the picture to compare.</p>
-      <div class="choices" id="grade-pick" role="group" aria-label="Look">
-        <button type="button" class="choice" data-look="cinematic" aria-pressed="true">Cinematic</button>
-        <button type="button" class="choice" data-look="vivid" aria-pressed="false">Vivid</button>
-      </div>
-    </div>
-    <figure class="compare" id="compare" style="--cut: 50%">
-      <img src="img/client/plain.jpg" width="1600" height="900" loading="lazy" alt="A flat deepslate floor with Minecraft's own colours">
-      <img class="after" id="compare-after" src="img/client/cinematic.jpg" width="1600" height="900" loading="lazy" alt="The same floor with the Cinematic look">
-      <span class="tag left">Minecraft</span>
-      <span class="tag right" id="compare-tag">Cinematic</span>
-      <input class="cut" id="compare-cut" type="range" min="0" max="100" value="50" aria-label="Compare: drag to show more of either picture">
-      <span class="handle" aria-hidden="true"></span>
+  <!-- Pick a cosmetic, pick a knife: the choices swap the picture beside them (js/client.js). -->
+  <section class="wardrobe" id="cosmetics" aria-labelledby="wear-title">
+    <figure class="ward-stage" id="wear-stage">
+      <img class="on" src="img/client/wear-wings-dragon.jpg" width="1200" height="900" loading="lazy" alt="Steve from behind, wearing the Dragon wings">
     </figure>
+    <div class="ward-copy">
+      <h2 id="wear-title">Cosmetics</h2>
+      <p>Wings that fold, flap and open when you glide, swords for your back, a halo, a cape and an aura round your feet. Keep each one’s own colours or pick yours.</p>
+      <div id="wear-picker"></div>
+    </div>
+  </section>
+
+  <section class="wardrobe flip" id="knives" aria-labelledby="knife-title">
+    <figure class="ward-stage" id="knife-stage">
+      <video class="on" src="img/client/knife-butterfly.mp4" poster="img/client/knife-butterfly.jpg" width="960" height="720" muted loop playsinline preload="none" aria-label="The Butterfly knife’s inspect animation"></video>
+    </figure>
+    <div class="ward-copy">
+      <h2 id="knife-title">Knives</h2>
+      <p>Hold a knife instead of your sword. Each has its own draw and inspect animation, and three swings that leave a trail. Press Y to inspect.</p>
+      <div id="knife-picker"></div>
+      <p class="ward-text" id="knife-text" aria-live="polite">The handles flip open and shut round the blade.</p>
+      <p class="ward-note">Hold it with a gloved hand, your own skin’s arm, or no hand. Only you see your knife and cosmetics, so other players see the game as it is.</p>
+    </div>
   </section>
 
   <section class="duo" aria-label="Menus">
@@ -84,20 +91,12 @@
       </div>
     </article>
     <article class="shot-card" data-glass data-radius="28">
-      <figure><img src="img/client/hud-editor.jpg" width="1600" height="900" loading="lazy" alt="The HUD editor with FPS, keystrokes, armour and a Now Playing card with lyrics"></figure>
+      <figure><img src="img/client/hud-editor.jpg" width="1600" height="900" loading="lazy" alt="The HUD editor with FPS, keystrokes and armour over the Synthwave sky"></figure>
       <div class="copy">
         <h2>A HUD you arrange yourself</h2>
-        <p>Drag FPS, keystrokes, armour, potions, coordinates and a dozen more where you want them. The Now Playing card shows what Spotify or your browser is playing, with lyrics that light up as they’re sung.</p>
+        <p>Show only what you want and drag it where you want it: FPS, keystrokes, armour, potions, coordinates and more. A Now Playing card can show what Spotify or your browser is playing, with lyrics that light up as they’re sung.</p>
       </div>
     </article>
-  </section>
-
-  <section class="spread" aria-labelledby="look-title">
-    <figure class="spread-shot"><img src="img/client/cosmetics.jpg" width="1600" height="900" loading="lazy" alt="Steve in third person with a halo and grey angel wings"></figure>
-    <div class="spread-copy" data-glass data-radius="28">
-      <h2 id="look-title">Yours to see</h2>
-      <p>Wings made of light, an aura of rising light round your feet, a glowing halo and capes. Hand Chams turn your sword into galaxy, chrome or fire. Cosmetics are drawn on your screen only, so other players see the game as it is.</p>
-    </div>
   </section>
 
   <section class="spread flip" aria-labelledby="glass-title">
@@ -111,7 +110,7 @@
   <section class="modules" id="modules" aria-labelledby="modules-title">
     <div class="modules-head">
       <h2 id="modules-title">Every module</h2>
-      <p>Forty-one modules and sixteen HUD elements. Apart from the font, the glass, the title screen and a few HUD elements, they start switched off, so you add what you like.</p>
+      <p>Forty-two modules and sixteen HUD elements. Apart from the font, the glass, the title screen and a few HUD elements, they start switched off, so you add what you like.</p>
     </div>
     <div class="module-cols" id="module-cols"></div>
   </section>
