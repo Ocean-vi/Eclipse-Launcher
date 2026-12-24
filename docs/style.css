@@ -271,26 +271,22 @@ h2 { margin: 0 0 14px; color: var(--text); font-weight: 600; font-size: clamp(1.
 .client-page main { display: grid; gap: clamp(56px, 9vw, 120px); padding-bottom: 20px; }
 .client-page main > section { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
 
-/* The sky switcher */
-.sky-hero { padding-top: 120px; display: grid; gap: 22px; }
-.sky-copy { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 40px; }
-.sky-copy h1 { animation: settle 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.sky-copy .lede { margin: 0; text-align: left; max-width: 26rem; animation: settle 0.9s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.sky-stage { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: calc(26px * var(--round)); overflow: hidden; background: #05060a;
+/* The main menu switcher */
+.menu-hero { padding-top: 120px; display: grid; gap: 22px; }
+.menu-copy { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 40px; }
+.menu-copy h1 { animation: settle 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.menu-copy .lede { margin: 0; text-align: left; max-width: 26rem; animation: settle 0.9s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.menu-stage { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: calc(26px * var(--round)); overflow: hidden; background: #05060a;
   border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.4);
   animation: rise-in 1.1s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(24px) scale(0.985); } to { opacity: 1; transform: none; } }
-.sky-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.035);
+.menu-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.035);
   transition: opacity 0.85s ease, transform 4.6s ease-out; }
-.sky-img.on { opacity: 1; transform: none; }
-.sky-caption { position: absolute; left: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 30px); display: grid; gap: 2px; color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6); pointer-events: none; }
-.sky-label { font-size: 0.85rem; opacity: 0.78; }
-.sky-name { font-size: clamp(1.8rem, 4.5vw, 3.4rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1; }
-.sky-name.swap { animation: settle 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.sky-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.12); }
-.sky-progress i { display: block; height: 100%; background: var(--grad-fill); transform-origin: left; transform: scaleX(0); }
-.sky-picker { display: flex; flex-wrap: wrap; gap: 8px; }
-.sky-note { margin: -6px 0 0; font-size: 0.92rem; color: var(--faint); }
+.menu-img.on { opacity: 1; transform: none; }
+.menu-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.12); }
+.menu-progress i { display: block; height: 100%; background: var(--grad-fill); transform-origin: left; transform: scaleX(0); }
+.menu-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.menu-note { margin: -6px 0 0; font-size: 0.92rem; color: var(--faint); }
 
 /* Versions */
 .versions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; }
@@ -328,7 +324,9 @@ h2 { margin: 0 0 14px; color: var(--text); font-weight: 600; font-size: clamp(1.
 .spread { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
 .spread-shot { grid-column: 1 / 10; grid-row: 1; margin: 0; border-radius: calc(24px * var(--round)); overflow: hidden; border: 1px solid var(--line);
   box-shadow: 0 30px 90px -30px rgba(0, 0, 0, 0.85); }
-.spread-copy { grid-column: 8 / 13; grid-row: 1; margin-bottom: clamp(-40px, -3vw, -20px); padding: clamp(22px, 3vw, 36px); position: relative; }
+.spread-copy { grid-column: 8 / 13; grid-row: 1; margin-bottom: clamp(-40px, -3vw, -20px); padding: clamp(22px, 3vw, 36px); position: relative; border-radius: calc(28px * var(--round));
+  /* The glass is drawn on the canvas behind the page, so over the picture it needs its own. */
+  background: rgba(10, 10, 14, 0.62); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 .spread-copy p { margin: 0; }
 .spread.flip .spread-shot { grid-column: 4 / 13; }
 .spread.flip .spread-copy { grid-column: 1 / 6; }
@@ -364,7 +362,7 @@ h2 { margin: 0 0 14px; color: var(--text); font-weight: 600; font-size: clamp(1.
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero .moon, .hero .corona, .hero h1, .hero .lede, .hero .cta, .sky-copy h1, .sky-copy .lede, .sky-stage, .sky-name.swap { animation: none; }
-  .sky-img, .ward-stage > *, .teaser-view img, .shot-card figure img, .hero-shot img { transition: none; }
+  .hero .moon, .hero .corona, .hero h1, .hero .lede, .hero .cta, .menu-copy h1, .menu-copy .lede, .menu-stage { animation: none; }
+  .menu-img, .ward-stage > *, .teaser-view img, .shot-card figure img, .hero-shot img { transition: none; }
   .shot-card:hover figure img { transform: none; }
 }

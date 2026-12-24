@@ -7,11 +7,11 @@
 <meta name="description" content="Eclipse is a visuals mod for Minecraft 26.4, 26.3, 1.21.11, 1.21.1, 1.20.1 and 1.8.9 on Fabric: animated skies, wings and other cosmetics, knives with animations, a glass interface, a HUD editor and a music player with synced lyrics.">
 <meta property="og:title" content="Eclipse client">
 <meta property="og:description" content="Animated skies, wings, knives, a glass interface, a HUD editor and a music player with lyrics, for six Minecraft versions.">
-<meta property="og:image" content="https://ocean-vi.github.io/Eclipse-Launcher/img/client/sky-synthwave.jpg">
+<meta property="og:image" content="https://ocean-vi.github.io/Eclipse-Launcher/img/client/menu-panorama.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico">
 <link rel="preload" href="fonts/inter-latin.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="img/client/sky-synthwave.jpg" as="image">
+<link rel="preload" href="img/client/menu-panorama.jpg" as="image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="client-page">
@@ -32,22 +32,18 @@
 </header>
 
 <main id="top">
-  <!-- The sky switcher: the same spot in the same world, under each of the Skybox styles. -->
-  <section class="sky-hero" aria-labelledby="client-title">
-    <div class="sky-copy">
+  <!-- The main menu switcher: Eclipse's title screen on each of its backgrounds. -->
+  <section class="menu-hero" aria-labelledby="client-title">
+    <div class="menu-copy">
       <h1 id="client-title">Eclipse client</h1>
       <p class="lede">A visuals mod for Minecraft. It changes how the game looks and feels, and never how it plays.</p>
     </div>
-    <figure class="sky-stage" id="sky-stage">
-      <img class="sky-img on" src="img/client/sky-synthwave.jpg" width="1600" height="900" alt="The Synthwave sky: a striped sun on a purple horizon">
-      <figcaption class="sky-caption">
-        <span class="sky-label">Skybox</span>
-        <span class="sky-name" id="sky-name" aria-live="polite">Synthwave</span>
-      </figcaption>
-      <div class="sky-progress" aria-hidden="true"><i id="sky-bar"></i></div>
+    <figure class="menu-stage" id="menu-stage">
+      <img class="menu-img on" src="img/client/menu-panorama.jpg" width="1600" height="900" alt="Eclipse's main menu: a glass sidebar with Singleplayer, Multiplayer and Options over Minecraft's spinning world">
+      <div class="menu-progress" aria-hidden="true"><i id="menu-bar"></i></div>
     </figure>
-    <div class="sky-picker" id="sky-picker" role="group" aria-label="Sky styles"></div>
-    <p class="sky-note">Fifteen animated skies, or your own picture. They reach all the way round, under the world too.</p>
+    <div class="menu-picker" id="menu-picker" role="group" aria-label="Main menu backgrounds"></div>
+    <p class="menu-note">Eclipse’s main menu, on Minecraft’s own world or one of eight animated backgrounds. They take your theme’s colours, or ones you pick.</p>
   </section>
 
   <section class="versions" aria-label="Minecraft versions">
@@ -86,8 +82,8 @@
     <article class="shot-card" data-glass data-radius="28">
       <figure><img src="img/client/modules.jpg" width="1600" height="900" loading="lazy" alt="Eclipse's module menu: cards for Air Effects, Block Outline, Cosmetics and more, each with a switch"></figure>
       <div class="copy">
-        <h2>Everything in one glass menu</h2>
-        <p>Press Right Shift. Search, switch modules on with a click, and right-click one for its settings. Star the ones you use most, or save the whole set as a profile and share it. Every Eclipse instance uses the same settings and profiles.</p>
+        <h2>Find any setting in seconds</h2>
+        <p>Right Shift opens the menu. Type a name, click to turn a module on, and give it its own colours and key. Keep one profile for PvP and another for building, and swap between them whenever you like.</p>
       </div>
     </article>
     <article class="shot-card" data-glass data-radius="28">
@@ -99,11 +95,11 @@
     </article>
   </section>
 
-  <section class="spread flip" aria-labelledby="glass-title">
-    <figure class="spread-shot"><img src="img/client/glass-options.jpg" width="1600" height="900" loading="lazy" alt="Minecraft's Options screen in Eclipse's frosted glass style"></figure>
+  <section class="spread flip" aria-labelledby="world-title">
+    <figure class="spread-shot"><img src="img/client/world.jpg" width="1600" height="900" loading="lazy" alt="A stone path between cherry trees at sunset, with lanterns and blossom reflected in the wet ground"></figure>
     <div class="spread-copy" data-glass data-radius="28">
-      <h2 id="glass-title">The whole game matches</h2>
-      <p>Glass UI restyles Minecraft’s own menus, tooltips, chat and HUD in the same frosted glass. Pick a font, a theme and how strong the glass is, and every screen follows.</p>
+      <h2 id="world-title">Make your world look better</h2>
+      <p>Wet ground reflects trees, lanterns and the sky. Petals, snow or fireflies drift past, leaves sway, and fifteen animated skies can replace the usual one. Use them all, or just the ones you like.</p>
     </div>
   </section>
 

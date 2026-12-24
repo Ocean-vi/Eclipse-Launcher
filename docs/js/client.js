@@ -1,4 +1,4 @@
-// The client page: the sky switcher, the cosmetics and knives, and the module list.
+// The client page: the main menu switcher, the cosmetics and knives, and the module list.
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -12,36 +12,32 @@ const el = (tag, attrs, ...kids) => {
   return e;
 };
 
-// ---------- the sky switcher ----------
+// ---------- the main menu switcher ----------
 
-const SKIES = [
-  ['synthwave', 'Synthwave', 'a striped sun on a purple horizon'],
-  ['aurora', 'Aurora', 'green northern lights over a dark sky'],
-  ['nebula', 'Nebula', 'purple and pink clouds of a nebula'],
-  ['sunset', 'Sunset', 'a warm orange and violet sunset'],
-  ['crystal', 'Crystal', 'glowing cyan crystal cells'],
-  ['eclipse', 'Eclipse', 'a black sun ringed with blue light'],
-  ['ripples', 'Ripples', 'slow pink and blue waves'],
-  ['matrix', 'Matrix', 'falling green code'],
-  ['liquid', 'Liquid', 'flowing blue and violet colour'],
-  ['contours', 'Contours', 'green contour lines like a map'],
-  ['clouds', 'Clouds', 'soft pink and blue clouds'],
-  ['plasma', 'Plasma', 'red and blue plasma'],
+const MENUS = [
+  ['panorama', 'Minecraft', 'Minecraft’s own spinning world'],
+  ['liquid', 'Liquid', 'slow flowing liquid'],
+  ['aurora', 'Aurora', 'northern lights'],
+  ['waves', 'Waves', 'layered waves'],
+  ['nebula', 'Nebula', 'the clouds of a nebula'],
+  ['synthwave', 'Synthwave', 'a striped sun over a grid'],
+  ['bokeh', 'Bokeh', 'soft drifting lights'],
+  ['gradient', 'Gradient', 'a smooth gradient'],
+  ['warp', 'Warp', 'streaking stars'],
 ];
 const STEP_MS = 4200;
 
-const stage = document.getElementById('sky-stage');
-const picker = document.getElementById('sky-picker');
+const stage = document.getElementById('menu-stage');
+const picker = document.getElementById('menu-picker');
 if (stage && picker) {
-  const nameEl = document.getElementById('sky-name');
-  const bar = document.getElementById('sky-bar');
+  const bar = document.getElementById('menu-bar');
   let current = 0;
   let timer = 0;
   let started = 0;
   let paused = reduceMotion.matches;
   let stoppedByUser = false;
 
-  const buttons = SKIES.map(([id, name], i) => el('button', {
+  const buttons = MENUS.map(([id, name], i) => el('button', {
     type: 'button', class: 'choice', 'aria-pressed': String(i === 0),
     onclick: () => { stoppedByUser = true; show(i); stopCycle(); },
   }, name));
@@ -49,10 +45,10 @@ if (stage && picker) {
 
   const cache = new Map();
   const load = (i) => {
-    const [id] = SKIES[i];
+    const [id] = MENUS[i];
     if (!cache.has(id)) {
       const img = new Image();
-      img.src = `img/client/sky-${id}.jpg`;
+      img.src = `img/client/menu-${id}.jpg`;
       cache.set(id, img.decode().catch(() => {}).then(() => img));
     }
     return cache.get(id);
@@ -61,21 +57,17 @@ if (stage && picker) {
   async function show(i) {
     if (i === current) return;
     current = i;
-    const [id, name, desc] = SKIES[i];
+    const [, , desc] = MENUS[i];
     buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
     const img = await load(i);
     if (current !== i) return;
-    const next = el('img', { class: 'sky-img', src: img.src, width: '1600', height: '900', alt: `The ${name} sky: ${desc}` });
-    stage.insertBefore(next, stage.querySelector('.sky-caption'));
-    // Fade the new sky in over the old one, then drop the old one.
+    const next = el('img', { class: 'menu-img', src: img.src, width: '1600', height: '900', alt: `Eclipse’s main menu over ${desc}` });
+    stage.insertBefore(next, stage.querySelector('.menu-progress'));
+    // Fade the new one in over the old one, then drop the old one.
     requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('on')));
-    const old = [...stage.querySelectorAll('.sky-img')].filter((n) => n !== next);
+    const old = [...stage.querySelectorAll('.menu-img')].filter((n) => n !== next);
     setTimeout(() => old.forEach((n) => n.remove()), 900);
-    nameEl.classList.remove('swap');
-    void nameEl.offsetWidth;
-    nameEl.textContent = name;
-    nameEl.classList.add('swap');
-    load((i + 1) % SKIES.length);
+    load((i + 1) % MENUS.length);
   }
 
   function tick(now) {
@@ -84,7 +76,7 @@ if (stage && picker) {
     bar.style.transform = `scaleX(${Math.min(1, t)})`;
     if (t >= 1) {
       started = now;
-      show((current + 1) % SKIES.length);
+      show((current + 1) % MENUS.length);
     }
     timer = requestAnimationFrame(tick);
   }
